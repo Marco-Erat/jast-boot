@@ -1,0 +1,76 @@
+<div class="container">
+  <div class="header">
+    <h1>🚀 JAST Stack</h1>
+    <p>Java • Angular • SQL • TypeScript</p>
+  </div>
+
+  <div class="card">
+    <h2>Welcome</h2>
+    <div *ngIf="loading" class="message-box">
+      <div class="loading">⏳ Loading...</div>
+    </div>
+    <div *ngIf="error" class="message-box error">
+      <strong>❌ Error:</strong> {{ error }}
+    </div>
+    <div *ngIf="helloData && !loading" class="message-box">
+      <strong>✅ {{ helloData.message }}</strong>
+      <p>{{ helloData.description }}</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Architecture</h2>
+    <div class="message-box">
+      <p><strong>Frontend:</strong> Angular (TypeScript) - Running on port 4200</p>
+      <p><strong>Backend:</strong> Spring Boot (Java) - Running on port 8080</p>
+      <p><strong>Database:</strong> PostgreSQL - Running on port 5432</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>💬 Message Board</h2>
+
+    <div *ngIf="successMessage" class="message-box success">
+      {{ successMessage }}
+    </div>
+
+    <div class="form-group">
+      <label for="messageInput">Add a new message:</label>
+      <textarea
+        id="messageInput"
+        [(ngModel)]="newMessageContent"
+        placeholder="Type your message here..."
+      ></textarea>
+    </div>
+
+    <button (click)="addMessage()" [disabled]="!newMessageContent.trim()">
+      📨 Send Message
+    </button>
+
+    <div *ngIf="messages.length > 0; else noMessages">
+      <h3 style="margin-top: 2rem; margin-bottom: 1rem;">Messages ({{ messages.length }})</h3>
+      <ul class="message-list">
+        <li *ngFor="let msg of messages" class="message-item">
+          <strong>{{ msg.content }}</strong>
+          <small>{{ msg.createdAt | date: 'short' }}</small>
+        </li>
+      </ul>
+    </div>
+
+    <ng-template #noMessages>
+      <div class="message-box" style="text-align: center; color: #999;">
+        📭 No messages yet. Be the first to add one!
+      </div>
+    </ng-template>
+  </div>
+
+  <div class="card">
+    <h2>Next Steps</h2>
+    <ul style="padding-left: 1.5rem;">
+      <li>Try adding a message above 👆</li>
+      <li>Check the Network tab in DevTools to see API calls</li>
+      <li>Visit <code>http://localhost:8080/api/messages</code> to see the raw data</li>
+      <li>Connect to PostgreSQL to inspect the database</li>
+    </ul>
+  </div>
+</div>
